@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1a14" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Stride Strong" />
+  <meta name="description" content="A strength training plan for runners — 10 weeks, home-based, twice a week." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>Stride Strong</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <!-- Splash / Onboarding -->
+  <div id="screen-splash" class="screen active">
+    <div class="splash-bg"></div>
+    <div class="splash-content">
+      <div class="splash-eyebrow">10-week program</div>
+      <h1 class="splash-title">Stride<br><em>Strong</em></h1>
+      <p class="splash-sub">Home strength training built for runners.<br>Twice a week. 30–45 minutes.</p>
+      <button class="btn-primary" onclick="App.startProgram()">Begin Program</button>
+      <button class="btn-ghost" onclick="App.showScreen('home')">I'm already started</button>
+    </div>
+  </div>
+
+  <!-- Home / Dashboard -->
+  <div id="screen-home" class="screen">
+    <header class="top-bar">
+      <div class="top-bar-title">Stride Strong</div>
+      <button class="icon-btn" onclick="App.showScreen('progress')" aria-label="Progress">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </button>
+    </header>
+
+    <div class="home-scroll">
+      <div class="home-greeting" id="home-greeting">Good morning</div>
+      <div class="week-phase-badge" id="home-phase-badge"></div>
+
+      <div class="next-workout-card" id="next-workout-card">
+        <div class="nw-label">Next workout</div>
+        <div class="nw-day" id="nw-day">—</div>
+        <div class="nw-detail" id="nw-detail">—</div>
+        <button class="nw-btn" id="nw-btn" onclick="App.goToNextWorkout()">Start ›</button>
+      </div>
+
+      <div class="section-label">This week</div>
+      <div class="week-cards" id="week-cards"></div>
+
+      <div class="section-label">Your progress</div>
+      <div class="stats-row" id="stats-row"></div>
+
+      <div class="section-label">Phase overview</div>
+      <div class="phase-strip" id="phase-strip"></div>
+    </div>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" onclick="App.showScreen('home')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-btn" onclick="App.showScreen('plan')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Plan</span>
+      </button>
+      <button class="nav-btn" onclick="App.showScreen('progress')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span>Progress</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Plan Browser -->
+  <div id="screen-plan" class="screen">
+    <header class="top-bar">
+      <button class="icon-btn" onclick="App.showScreen('home')" aria-label="Back">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="top-bar-title">Full Plan</div>
+      <div style="width:38px"></div>
+    </header>
+    <div class="plan-scroll">
+      <div class="phase-tabs" id="plan-phase-tabs"></div>
+      <div class="plan-tip" id="plan-tip"></div>
+      <div class="plan-days" id="plan-days"></div>
+    </div>
+  </div>
+
+  <!-- Workout Screen -->
+  <div id="screen-workout" class="screen">
+    <header class="top-bar">
+      <button class="icon-btn" onclick="App.exitWorkout()" aria-label="Back">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="top-bar-title" id="workout-title">Workout</div>
+      <div style="width:38px"></div>
+    </header>
+    <div class="workout-progress-bar"><div class="workout-progress-fill" id="workout-progress-fill"></div></div>
+    <div class="workout-scroll" id="workout-scroll"></div>
+    <div class="workout-footer">
+      <button class="btn-primary" id="workout-finish-btn" onclick="App.finishWorkout()" style="display:none">Complete Workout ✓</button>
+    </div>
+  </div>
+
+  <!-- Exercise Detail Sheet -->
+  <div id="screen-exercise" class="screen sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-scroll">
+      <button class="sheet-close" onclick="App.closeExercise()" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="sheet-eyebrow" id="ex-eyebrow"></div>
+      <h2 class="sheet-title" id="ex-title"></h2>
+      <div class="ex-tags" id="ex-tags"></div>
+      <p class="ex-desc" id="ex-desc"></p>
+      <a class="ex-video-btn" id="ex-video-btn" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+    </div>
+  </div>
+
+  <!-- Progress Screen -->
+  <div id="screen-progress" class="screen">
+    <header class="top-bar">
+      <button class="icon-btn" onclick="App.showScreen('home')" aria-label="Back">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="top-bar-title">Progress</div>
+      <button class="icon-btn danger" onclick="App.confirmReset()" aria-label="Reset">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>
+      </button>
+    </header>
+    <div class="progress-scroll" id="progress-scroll"></div>
+  </div>
+
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<!-- Confirm Dialog -->
+<div id="confirm-overlay" class="confirm-overlay hidden">
+  <div class="confirm-box">
+    <div class="confirm-title" id="confirm-title">Are you sure?</div>
+    <div class="confirm-msg" id="confirm-msg"></div>
+    <div class="confirm-btns">
+      <button class="btn-ghost" onclick="App.cancelConfirm()">Cancel</button>
+      <button class="btn-danger" id="confirm-ok">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
